@@ -20,9 +20,9 @@ import {
 } from 'lucide-react';
 
 // --- Constants ---
-const WHATSAPP_NUMBER = "56912345678";
+const WHATSAPP_NUMBER = "56988261795";
 const COMMUNE_LIST = [
-  "Las Condes", "Vitacura", "Lo Barnechea", "La Reina", "Ñuñoa", "Providencia", "Colina (Chicureo)"
+  "Santiago de Chile", "Maipu", "La Florida", "Providencia", "Las Condes", "Vitacura"
 ];
 
 const MAINTENANCE_PLANS = [
@@ -30,27 +30,29 @@ const MAINTENANCE_PLANS = [
     name: "Plan Básico",
     price: "$55.000",
     period: "/mes",
-    description: "Ideal para piscinas de uso moderado.",
+    description: "Para piscinas de uso familiar moderado. Nosotros hacemos el trabajo, tú disfrutas.",
     features: [
       "1 visita semanal",
-      "Control de pH y Cloro",
-      "Limpieza de fondo",
-      "Limpieza de skimmer",
-      "Productos químicos básicos inc."
+      "Control de pH y Cloro incluido",
+      "Aspirado de fondo completo",
+      "Limpieza de skimmer y canastillo",
+      "Todos los productos químicos inc.",
+      "Informe de visita por WhatsApp"
     ]
   },
   {
     name: "Plan Full",
     price: "$85.000",
     period: "/mes",
-    description: "Cuidado integral para tu piscina.",
+    description: "El favorito de nuestros clientes. Agua impecable semana a semana, garantizado.",
     features: [
       "2 visitas semanales",
-      "Control avanzado de químicos",
-      "Limpieza de fondo y bordes",
-      "Aspirado profundo",
+      "Control avanzado de agua (6 parámetros)",
+      "Aspirado profundo de fondo y paredes",
+      "Cepillado de bordes y escaleras",
       "Revisión de bomba y filtros",
-      "Todos los productos incluidos"
+      "Todos los productos incluidos",
+      "Soporte por WhatsApp 7 días"
     ],
     recommended: true
   },
@@ -58,34 +60,43 @@ const MAINTENANCE_PLANS = [
     name: "Plan Premium",
     price: "$120.000",
     period: "/mes",
-    description: "Servicio VIP sin preocupaciones.",
+    description: "Servicio VIP total. Para quienes exigen lo mejor sin preocupaciones.",
     features: [
       "3 visitas semanales",
-      "Servicio de emergencia 24h",
-      "Limpieza de focos y cerámicos",
-      "Lavado de filtros mensual",
-      "Abono de sal (si aplica)",
-      "Atención prioritaria"
+      "Emergencia incluida sin costo extra",
+      "Limpieza de focos subacuáticos",
+      "Lavado de filtro de arena mensual",
+      "Abono de sal certificado (si aplica)",
+      "Atención prioritaria 24h",
+      "Informe técnico mensual detallado"
     ]
   }
 ];
 
 const FAQS = [
   {
-    question: "¿Por qué es importante mantener el pH balanceado?",
-    answer: "Un pH desequilibrado puede irritar los ojos y la piel, corroer el equipo de la piscina y hacer que el cloro sea menos efectivo. Mantenerlo entre 7.2 y 7.6 es crítico para la seguridad y claridad del agua."
+    question: "¿Por qué el pH de mi piscina es tan importante?",
+    answer: "El pH ideal es entre 7.2 y 7.6. Si está fuera de rango, el cloro pierde hasta un 90% de su efectividad, el agua irrita los ojos y la piel, y las superficies de la piscina se corroen lentamente. Un técnico profesional lo monitorea en cada visita con equipos de precisión, no con las tirillas de farmacia."
   },
   {
-    question: "¿Con qué frecuencia debo limpiar mi piscina?",
-    answer: "Recomendamos al menos una limpieza profunda semanal. En verano, debido al uso intenso y las temperaturas, lo ideal son dos o tres visitas para evitar que el agua se ponga verde."
+    question: "¿Con qué frecuencia necesita mantenimiento mi piscina?",
+    answer: "En temporada alta (verano) recomendamos mínimo 2 visitas semanales. Las altas temperaturas y el mayor uso familiar aceleran el crecimiento de algas y el consumo de cloro. En invierno, 1 visita semanal es suficiente para proteger tu inversión durante los meses de inactividad."
   },
   {
-    question: "¿Qué hacen si el agua ya está verde?",
-    answer: "Contamos con un servicio de recuperación de emergencia. Utilizamos químicos de choque de grado profesional y filtrado intensivo para devolverle el cristalino a tu piscina en menos de 48 horas."
+    question: "¿Qué pasa si mi agua ya está verde o turbia?",
+    answer: "No entres en pánico. Nuestro servicio de Recuperación Express actúa en 24-48 horas. Usamos un protocolo de choque con productos de grado profesional combinado con filtrado intensivo continuo. En la mayoría de los casos, el agua vuelve a ser cristalina sin necesidad de vaciar la piscina."
   },
   {
-    question: "¿Incluyen los productos químicos?",
-    answer: "Sí, todos nuestros planes incluyen los químicos esenciales (Cloro, Alguicida, Clarificador y ajustadores de pH) para que no tengas que preocuparte por nada."
+    question: "¿Los productos químicos están incluidos en el plan?",
+    answer: "Sí, absolutamente. Todos nuestros planes de mantención incluyen cloro, alguicida, clarificador y ajustadores de pH. Usamos marcas certificadas que no dañan superficies de fibra de vidrio, cerámica ni pintura epóxica."
+  },
+  {
+    question: "¿Cuándo debo cambiar la arena del filtro?",
+    answer: "La arena del filtro pierde efectividad a los 3-5 años dependiendo del uso. Una señal es el agua turbia que no mejora con químicos o la presión alta en el manómetro. Ofrecemos este servicio como parte de nuestra revisión técnica anual o como servicio puntual."
+  },
+  {
+    question: "¿Trabajan con piscinas de sal o temperadas?",
+    answer: "Sí. Tenemos experiencia en piscinas de sal, piscinas temperadas y piscinas con clorador automático. Cada sistema requiere un protocolo diferente de mantención y nuestros técnicos están capacitados en todos ellos."
   }
 ];
 
@@ -113,10 +124,7 @@ const Navbar = () => {
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-md py-3' : 'bg-transparent py-5'}`}>
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         <a href="#" className="flex items-center gap-2 group">
-          <Droplets className={`w-8 h-8 transition-colors ${scrolled ? 'text-sky-600' : 'text-white'}`} />
-          <span className={`text-xl font-bold tracking-tight transition-colors ${scrolled ? 'text-slate-900' : 'text-white'}`}>
-            Pristine Pools
-          </span>
+          <img src="https://integralpiscinas.cl/wp-content/uploads/2024/06/Construccion-de-Piscinas-Logo-IntegralPiscinas-4-1024x365.png" alt="IntegralPiscinas Logo" className="h-10 object-contain" />
         </a>
 
         {/* Desktop Links */}
@@ -141,8 +149,13 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Toggle */}
-        <button className="md:hidden focus:outline-none" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X className={scrolled ? 'text-slate-900' : 'text-white'} /> : <Menu className={scrolled ? 'text-slate-900' : 'text-white'} />}
+        <button 
+          className="md:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded p-1" 
+          onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
+          aria-label="Alternar menú de navegación"
+        >
+          {isOpen ? <X aria-hidden="true" className={scrolled ? 'text-slate-900' : 'text-white'} /> : <Menu aria-hidden="true" className={scrolled ? 'text-slate-900' : 'text-white'} />}
         </button>
       </div>
 
@@ -200,8 +213,9 @@ const Hero = () => {
       <div className="absolute inset-0 z-0">
         <img 
           src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" 
-          alt="Pristine Pool" 
+          alt="Piscina de IntegralPiscinas al atardecer" 
           className="w-full h-full object-cover"
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/40 to-transparent" />
       </div>
@@ -222,26 +236,26 @@ const Hero = () => {
           </div>
           <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-8 mt-2">
             {season === 'summer' 
-              ? <React.Fragment>Tu piscina <span className="text-sky-400">cristalina</span> todo el verano</React.Fragment>
-              : <React.Fragment>Protege tu inversión con cuidado <span className="text-sky-400">experto</span></React.Fragment>}
+              ? <React.Fragment>Piscina <span className="text-sky-400">cristalina</span> todo el verano en Santiago</React.Fragment>
+              : <React.Fragment>Protege tu piscina con cuidado <span className="text-sky-400">experto</span> este invierno</React.Fragment>}
           </h1>
           <p className="text-lg md:text-xl text-white/80 mb-10 max-w-lg leading-relaxed">
-            Servicio integral de limpieza y mantención en Santiago. Agua pura y segura garantizada con químicos de grado profesional.
+            Servicio integral de limpieza y mantención en Las Condes, Vitacura, Lo Barnechea y Chicureo. <strong className="text-white">Nosotros hacemos el trabajo — tú solo disfruta.</strong>
           </p>
           <div className="flex flex-col sm:flex-row gap-5">
             <a 
-              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hola, quiero agendar una visita técnica gratuita`}
               target="_blank"
               rel="noreferrer"
               className="bg-sky-500 hover:bg-sky-600 text-white px-8 py-5 rounded-full font-bold text-lg flex items-center justify-center gap-2 shadow-2xl shadow-sky-500/30 transition-all hover:scale-105 active:scale-95"
             >
-              <MessageCircle className="w-6 h-6" /> Agenda tu visita técnica
+              <MessageCircle className="w-6 h-6" /> Agendar Visita Técnica Gratis
             </a>
             <a 
               href="#planes"
               className="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 px-8 py-5 rounded-full font-bold text-lg flex items-center justify-center gap-2 transition-all"
             >
-              Ver Planes Mensuales
+              Ver Planes de Mantención
             </a>
           </div>
 
@@ -257,7 +271,7 @@ const Hero = () => {
               <div className="flex text-yellow-400 mb-1">
                 {[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-current underline underline-offset-4" />)}
               </div>
-              <p className="text-white font-semibold">500+ Piscinas mantenidas en Santiago</p>
+              <p className="text-white font-semibold">+500 piscinas mantenidas — 4.9★ promedio en Google</p>
             </div>
           </div>
         </motion.div>
@@ -269,22 +283,22 @@ const Hero = () => {
 const Features = () => {
   const features = [
     {
-      title: "Químicos Profesionales",
-      desc: "Usamos productos certificados que no dañan las superficies ni el equipo. Claridad garantizada.",
+      title: "Químicos Certificados Incluidos",
+      desc: "Cloro, alguicida, clarificador y ajustadores de pH en cada visita. Sin costo extra, sin sorpresas. Usamos marcas que no dañan fibra de vidrio ni cerámica.",
       icon: FlaskConical,
       color: "text-sky-500",
       bg: "bg-sky-50"
     },
     {
-      title: "Equipos de Vanguardia",
-      desc: "Herramientas de nivel industrial para una filtración y limpieza profunda en cada visita.",
-      icon: Flashlight,
+      title: "Puntualidad Garantizada",
+      desc: "Sabemos que tu tiempo vale. Confirmamos cada visita por WhatsApp con hora exacta. Si llegamos tarde, la próxima visita es sin costo.",
+      icon: Clock,
       color: "text-blue-500",
       bg: "bg-blue-50"
     },
     {
-      title: "Expertos Certificados",
-      desc: "Técnicos especialistas con años de trayectoria cuidando las mejores piscinas de la capital.",
+      title: "Técnicos Certificados y Uniformados",
+      desc: "Personal capacitado, uniformado e identificado en cada visita. Trabajamos en piscinas residenciales, de condominios y comunidades del sector oriente.",
       icon: ShieldCheck,
       color: "text-emerald-500",
       bg: "bg-emerald-50"
@@ -425,8 +439,9 @@ const ServiceArea = () => {
             <div className="relative bg-white p-5 rounded-[2.5rem] shadow-2xl border border-slate-100 overflow-hidden aspect-square">
               <img 
                 src="https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
-                alt="Santiago RM" 
+                alt="Mapa satelital de Santiago RM" 
                 className="w-full h-full object-cover rounded-[2rem] opacity-60 mix-blend-multiply"
+                loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-sky-600/40 to-transparent" />
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
@@ -484,12 +499,13 @@ const FAQItem = ({ faq }: FAQItemProps) => {
   return (
     <div className="border-b border-slate-100 last:border-0">
       <button 
-        className="w-full py-8 flex items-center justify-between text-left focus:outline-none group"
+        className="w-full py-8 flex items-center justify-between text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded-lg group"
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
       >
         <span className="text-xl font-bold text-slate-800 pr-8 group-hover:text-sky-600 transition-colors">{faq.question}</span>
         <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${isOpen ? 'bg-sky-500 text-white' : 'bg-slate-100 text-slate-400 group-hover:bg-sky-50'}`}>
-          <ChevronDown className={`w-6 h-6 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+          <ChevronDown aria-hidden="true" className={`w-6 h-6 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
         </div>
       </button>
       <AnimatePresence>
@@ -574,7 +590,7 @@ const Testimonials = () => {
               </div>
               <p className="text-slate-700 text-lg mb-10 leading-relaxed italic italic">\"{r.text}\"</p>
               <div className="flex items-center gap-5">
-                <img src={r.image} alt={r.name} className="w-16 h-16 rounded-full object-cover ring-4 ring-white shadow-xl" />
+                <img src={r.image} alt={`Foto de perfil de ${r.name}`} loading="lazy" className="w-16 h-16 rounded-full object-cover ring-4 ring-white shadow-xl" />
                 <div>
                   <p className="font-black text-slate-900 uppercase tracking-tighter">{r.name}</p>
                   <p className="text-sm font-bold text-sky-600">{r.commune}</p>
@@ -617,27 +633,30 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-16 mb-24">
           <div className="col-span-2">
             <div className="flex items-center gap-3 mb-8">
-              <Droplets className="w-12 h-12 text-sky-500" />
-              <span className="text-3xl font-black tracking-tighter uppercase italic">Pristine Pools</span>
+              <img src="https://integralpiscinas.cl/wp-content/uploads/2024/06/Construccion-de-Piscinas-Logo-IntegralPiscinas-4-1024x365.png" alt="IntegralPiscinas Logo" className="h-14 object-contain filter brightness-0 invert" />
             </div>
             <p className="text-slate-400 text-xl max-w-sm mb-12 leading-relaxed">
               Dedicados a perfeccionar el arte del agua cristalina. Transformamos tu piscina en un refugio de calma y pureza.
             </p>
             <div className="flex gap-6">
-              {[Waves, PhoneCall, MapPin].map((Icon, idx) => (
-                <div key={idx} className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-sky-500 hover:border-sky-400 transition-all cursor-pointer">
-                  <Icon className="w-6 h-6" />
-                </div>
+              {[
+                { icon: Waves, label: "Servicios" },
+                { icon: PhoneCall, label: "Llámanos" },
+                { icon: MapPin, label: "Ubicación" }
+              ].map((item, idx) => (
+                <button key={idx} aria-label={item.label} className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-sky-500 hover:border-sky-400 focus-visible:ring-2 focus-visible:ring-sky-500 transition-all cursor-pointer">
+                  <item.icon aria-hidden="true" className="w-6 h-6" />
+                </button>
               ))}
             </div>
           </div>
           <div>
             <h4 className="font-black mb-8 text-lg uppercase tracking-widest text-sky-500">Servicios</h4>
             <ul className="space-y-5 text-slate-400 font-medium">
-              <li><a href="#" className="hover:text-white transition-colors">Mantención Semanal</a></li>
+              <li><a href="#planes" className="hover:text-white transition-colors">Mantención Semanal</a></li>
+              <li><a href="#servicios" className="hover:text-white transition-colors">Servicios Especializados</a></li>
               <li><a href="#emergencias" className="hover:text-white transition-colors text-red-400">Recuperación Express (S.O.S)</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Limpieza de Bordes</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Aspirado Robotizado</a></li>
+              <li><a href="#evaluacion" className="hover:text-white transition-colors">Evaluación Gratuita</a></li>
             </ul>
           </div>
           <div>
@@ -654,12 +673,196 @@ const Footer = () => {
           <div className="flex items-center gap-4">
             <span className="text-slate-600 text-sm font-bold uppercase tracking-widest">ORGULLOSAMENTE CHILENOS</span>
           </div>
-          <p className="text-slate-600 text-sm font-medium">© {new Date().getFullYear()} PRISTINE POOLS SANTIAGO. DISEÑADO PARA LA EXCELENCIA.</p>
+          <p className="text-slate-600 text-sm font-medium">© {new Date().getFullYear()} INTEGRALPISCINAS. DISEÑADO PARA LA EXCELENCIA.</p>
         </div>
       </div>
     </footer>
   );
 };
+
+const SpecializedServices = () => {
+  const services = [
+    {
+      title: "Recuperación de Agua Verde",
+      desc: "Tu piscina verde en agua cristalina en 24-48 horas. Protocolo de choque profesional sin necesidad de vaciar.",
+      icon: Waves,
+      tag: "Más solicitado"
+    },
+    {
+      title: "Cambio de Arena de Filtro",
+      desc: "La arena del filtro pierde efectividad a los 3-5 años. La renovamos con arena sílice certificada para máxima filtración.",
+      icon: FlaskConical,
+      tag: null
+    },
+    {
+      title: "Revisión de Bomba y Equipos",
+      desc: "Diagnóstico completo de tu sistema de circulación. Detectamos problemas antes de que se vuelvan costosos.",
+      icon: ShieldCheck,
+      tag: null
+    }
+  ];
+
+  return (
+    <section id="servicios" className="py-32 bg-slate-50">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="text-center max-w-3xl mx-auto mb-20">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">Servicios Especializados</h2>
+          <p className="text-slate-500 text-xl">Más allá del mantenimiento regular. Soluciones para cuando tu piscina lo necesita.</p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-8">
+          {services.map((s, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.15 }}
+              className="relative bg-white rounded-[2rem] p-10 shadow-lg border border-slate-100 hover:shadow-xl transition-all group"
+            >
+              {s.tag && (
+                <div className="absolute -top-3 left-8 bg-sky-500 text-white px-4 py-1 rounded-full text-xs font-bold">{s.tag}</div>
+              )}
+              <div className="w-14 h-14 rounded-2xl bg-sky-50 flex items-center justify-center mb-8 group-hover:bg-sky-100 transition-colors">
+                <s.icon aria-hidden="true" className="w-7 h-7 text-sky-500" />
+              </div>
+              <h3 className="text-2xl font-bold mb-4">{s.title}</h3>
+              <p className="text-slate-500 text-lg leading-relaxed mb-8">{s.desc}</p>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hola, necesito el servicio: ${s.title}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-sky-600 font-bold hover:text-sky-700 transition-colors"
+              >
+                Cotizar servicio <span aria-hidden="true">→</span>
+              </a>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const LeadForm = () => {
+  const [formData, setFormData] = useState({ name: '', phone: '', commune: '', poolSize: '', message: '' });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = `Hola, quiero una evaluación gratuita de mi piscina.%0ANombre: ${formData.name}%0ATeléfono: ${formData.phone}%0AComuna: ${formData.commune}%0ATamaño piscina: ${formData.poolSize}%0AMensaje: ${formData.message}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
+    setSubmitted(true);
+  };
+
+  return (
+    <section id="evaluacion" className="py-32 bg-white">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 text-sky-700 text-sm font-bold mb-8">100% Gratuito</div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">Evaluación gratuita de tu piscina</h2>
+              <p className="text-slate-500 text-xl leading-relaxed mb-10">Un técnico certificado revisa el estado de tu agua, equipos y superficies sin costo. Tú decides si contratas el servicio.</p>
+              <ul className="space-y-5">
+                {["Sin compromiso de contratación", "Respuesta en menos de 2 horas", "Diagnóstico profesional por escrito"].map((item, i) => (
+                  <li key={i} className="flex items-center gap-4 text-slate-700 font-medium text-lg">
+                    <CheckCircle2 aria-hidden="true" className="w-6 h-6 text-sky-500 shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="bg-slate-50 rounded-[2rem] p-10 border border-slate-100 shadow-xl">
+              {submitted ? (
+                <div className="text-center py-8">
+                  <CheckCircle2 className="w-16 h-16 text-sky-500 mx-auto mb-6" />
+                  <h3 className="text-2xl font-bold mb-3">!¡Listo!</h3>
+                  <p className="text-slate-500 text-lg">Te hemos redirigido a WhatsApp. Nos pondremos en contacto en menos de 2 horas.</p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+                  <h3 className="text-2xl font-bold mb-8">Solicita tu evaluación</h3>
+                  <div>
+                    <label htmlFor="eval-name" className="block text-sm font-semibold text-slate-700 mb-2">Nombre completo *</label>
+                    <input
+                      id="eval-name"
+                      type="text"
+                      required
+                      placeholder="Juan Pérez"
+                      value={formData.name}
+                      onChange={e => setFormData({...formData, name: e.target.value})}
+                      className="w-full px-5 py-4 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-900 bg-white transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="eval-phone" className="block text-sm font-semibold text-slate-700 mb-2">Teléfono *</label>
+                    <input
+                      id="eval-phone"
+                      type="tel"
+                      required
+                      placeholder="+56 9 1234 5678"
+                      value={formData.phone}
+                      onChange={e => setFormData({...formData, phone: e.target.value})}
+                      className="w-full px-5 py-4 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-900 bg-white transition-all"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="eval-commune" className="block text-sm font-semibold text-slate-700 mb-2">Comuna *</label>
+                      <select
+                        id="eval-commune"
+                        required
+                        value={formData.commune}
+                        onChange={e => setFormData({...formData, commune: e.target.value})}
+                        className="w-full px-5 py-4 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-900 bg-white transition-all"
+                      >
+                        <option value="">Selecciona</option>
+                        {COMMUNE_LIST.map(c => <option key={c} value={c}>{c}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="eval-size" className="block text-sm font-semibold text-slate-700 mb-2">Tamaño aprox.</label>
+                      <select
+                        id="eval-size"
+                        value={formData.poolSize}
+                        onChange={e => setFormData({...formData, poolSize: e.target.value})}
+                        className="w-full px-5 py-4 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-900 bg-white transition-all"
+                      >
+                        <option value="">Tamaño</option>
+                        <option value="Pequeña (&lt;20m3)">Pequeña (&lt;20m3)</option>
+                        <option value="Mediana (20-50m3)">Mediana (20-50m3)</option>
+                        <option value="Grande (50m3+)">Grande (50m3+)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label htmlFor="eval-message" className="block text-sm font-semibold text-slate-700 mb-2">¿Algo en particular que debamos saber?</label>
+                    <textarea
+                      id="eval-message"
+                      rows={3}
+                      placeholder="Ej: El agua está un poco turbia..."
+                      value={formData.message}
+                      onChange={e => setFormData({...formData, message: e.target.value})}
+                      className="w-full px-5 py-4 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-slate-900 bg-white transition-all resize-none"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="w-full py-5 bg-sky-500 hover:bg-sky-600 text-white rounded-2xl font-bold text-lg transition-all hover:shadow-xl hover:shadow-sky-500/20 active:scale-95"
+                  >
+                    Quiero mi evaluación gratuita →
+                  </button>
+                  <p className="text-center text-sm text-slate-400">Te redirigiremos a WhatsApp para confirmar tu visita.</p>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 
 export default function App() {
   return (
@@ -668,8 +871,10 @@ export default function App() {
       <Hero />
       <Features />
       <Pricing />
+      <SpecializedServices />
       <Emergency />
       <ServiceArea />
+      <LeadForm />
       <FAQ />
       <Testimonials />
       <Footer />
